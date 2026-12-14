@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.local/
+cv/
+out/
+public/
+package-lock.json
+*.zip
+*recovery*codes*

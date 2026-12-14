@@ -1,0 +1,20 @@
+# Dependencies and build output
+/node_modules/
+/.next/
+/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Private: the CV originals (phone number), credentials, local settings
+/cv/
+/.local/
+/.claude/
+.env*
+*recovery*codes*
+*.pem
+*.key
+
+# Local clutter
+*.zip
+*.log
+.DS_Store
