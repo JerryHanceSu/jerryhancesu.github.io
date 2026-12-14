@@ -6,7 +6,6 @@
  */
 export const profile = {
   name: 'Jerry Hance Su',
-  shortName: 'Jerry Su',
   field: 'AI for Science',
   title: 'Full-stack materials chemist',
   affiliation: 'Ph.D. candidate, Stanford University',
@@ -16,13 +15,26 @@ export const profile = {
   cv: '/jerry-hance-su-cv.pdf',
   scholar: 'https://scholar.google.com/citations?user=8VEgViYAAAAJ&hl=en',
   linkedin: 'https://www.linkedin.com/in/hance-su-57554b190',
+  x: 'https://x.com/INeedGPUPlease',
   description:
     'Jerry Hance Su is a Ph.D. candidate at Stanford University working on AI for science: ab initio methods, experimental data and rigorous evaluation for materials chemistry.',
   about: [
-    "My research so far has centered on battery electrolytes, which I've worked on across the full stack: designing and running experiments, simulating them, and building data-driven models. That has taken me through lithium-metal, lithium–sulfur and aqueous zinc batteries, and now sodium and redox-active systems.",
-    "Over the past year I've turned to a broader question: what it would take for AI to make scientific discoveries. In materials chemistry, I think there are two paths. One is **more accurate ab initio methods that are efficient enough to scale**. The other is **scaling up experimental data, with rigorous evaluation**: honest about measurement noise, and clear about whether a model is predicting chemistry it has seen or chemistry it hasn't. Neither is specific to electrolytes. The same questions apply to crystals, protein design and well beyond.",
+    'I mainly design battery electrolytes across the full stack, from experiments and simulation to data-driven models. My work spans lithium-metal, lithium–sulfur and aqueous zinc batteries, and now sodium and redox-active systems.',
+    'I’m also interested in improving foundation models for scientific research, toward AI that makes discoveries across materials chemistry. I think two things will get us there: **accurate, scalable ab initio methods** and **experimental data at scale, rigorously evaluated**.',
+  ],
+  advisor: { name: 'Yi Cui', href: 'https://cui.stanford.edu/' },
+  /** Named as having also given advice, in alphabetical order of last name. */
+  mentors: [
+    { name: 'Zhenan Bao', href: 'https://baogroup.stanford.edu/' },
+    { name: 'Jian Qin', href: 'https://web.stanford.edu/~jianq/' },
+    { name: 'Xueli Zheng', href: 'https://profiles.stanford.edu/165287' },
   ],
 }
+
+export type Person = { name: string; href: string }
+
+/** An animated illustration of each first-author paper's key idea. */
+export type PaperVisualName = 'moieties' | 'databank' | 'solvation'
 
 export type Publication = {
   id: string
@@ -33,30 +45,21 @@ export type Publication = {
   detail?: string
   /** All authors in published order. */
   authors: string[]
+  /** Authors who contributed equally; each is marked with an asterisk. */
+  equalContribution?: string[]
   /** One plain-language sentence, shown for featured papers. */
   summary?: string
   award?: string
   href?: string
   /** A PDF served from public/papers/. Only first-author papers get one. */
   pdf?: string
+  visual?: PaperVisualName
 }
 
 export const firstAuthorPublications: Publication[] = [
   {
-    id: 'open-electrolyte-databank',
-    title:
-      'Open Electrolyte Databank: Unlocking Molecular-Mixture Intelligence for Battery Electrolyte Discovery through a Standardized, Multimodal Foundation',
-    authors: ['Hance Su', 'Luca Mondonico', 'Yiyang Shen'],
-    venue: 'ICML Workshop on AI for Science',
-    year: 2026,
-    summary:
-      'An open, standardized, multimodal dataset of battery electrolytes, built as a foundation for machine learning on molecular mixtures.',
-    award: 'Best Dataset Paper Award',
-    href: 'https://openreview.net/forum?id=i6YddJQgER',
-    pdf: '/papers/su-2026-open-electrolyte-databank.pdf',
-  },
-  {
     id: 'hierarchical-moieties',
+    visual: 'moieties',
     title:
       'Hierarchical Moiety Insights Drive Rational Design of High-Efficiency Lithium-Metal Electrolyte Formulations',
     // The ChemRxiv v3 list with Hance Su moved to first, as in the final paper.
@@ -69,6 +72,7 @@ export const firstAuthorPublications: Publication[] = [
       'Zhenan Bao',
       'Yi Cui',
     ],
+    equalContribution: ['Hance Su', 'Luca Mondonico'],
     venue: 'Nature Energy',
     year: 2026,
     detail: 'In press',
@@ -77,7 +81,22 @@ export const firstAuthorPublications: Publication[] = [
     href: 'https://doi.org/10.26434/chemrxiv-2025-c0ttj',
   },
   {
+    id: 'open-electrolyte-databank',
+    visual: 'databank',
+    title:
+      'Open Electrolyte Databank: Unlocking Molecular-Mixture Intelligence for Battery Electrolyte Discovery through a Standardized, Multimodal Foundation',
+    authors: ['Hance Su', 'Luca Mondonico', 'Yiyang Shen'],
+    venue: 'ICML Workshop on AI for Science',
+    year: 2026,
+    summary:
+      'An open, standardized, multimodal dataset of battery electrolytes, built as a foundation for machine learning on molecular mixtures.',
+    award: 'Best Dataset Paper Award',
+    href: 'https://openreview.net/forum?id=i6YddJQgER',
+    pdf: '/papers/su-2026-open-electrolyte-databank.pdf',
+  },
+  {
     id: 'high-entropy-solvation',
+    visual: 'solvation',
     title:
       'High-Entropy Second Solvation Shell by Anion Diversity for Aqueous Zinc-Ion Electrolytes',
     authors: [
@@ -97,16 +116,104 @@ export const firstAuthorPublications: Publication[] = [
       'Jian Qin',
       'Yi Cui',
     ],
+    equalContribution: ['Hance Su', 'Elizabeth Hinks'],
     venue: 'ACS Energy Letters',
     year: 2026,
     detail: '11, 3265–3273',
+    summary:
+      'An electrolyte design for aqueous zinc batteries that mixes several zinc salts to raise the entropy of the second solvation shell, suppressing hydrogen evolution and extending cycle life up to fourfold.',
     href: 'https://doi.org/10.1021/acsenergylett.5c04154',
     pdf: '/papers/su-2026-high-entropy-second-solvation-shell.pdf',
   },
 ]
 
-/** Author lists are from Crossref records of each DOI. */
+/** Newest first. Author lists are from Crossref (arXiv for preprints). */
 export const contributingPublications: Publication[] = [
+  {
+    id: 'dream-folding-bench',
+    title: 'Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?',
+    authors: [
+      'Tong Zheng',
+      'Yanshuo Chen',
+      'Xidong Wu',
+      'Zheng Zhang',
+      'Ruoqiao Wei',
+      'Meiqi Guo',
+      'Huiwen Bao',
+      'Rui Liu',
+      'Yisi Liu',
+      'Hance Su',
+      'Kelin Yu',
+      'Mingtian Tan',
+      'Tianxin Wei',
+      'Guannan Qu',
+      'Xinwu Cheng',
+      'Heng Huang',
+    ],
+    venue: 'arXiv preprint',
+    year: 2026,
+    detail: '2612.05675',
+    href: 'https://arxiv.org/abs/2612.05675',
+  },
+  {
+    id: 'waste-liquid-upcycling',
+    title:
+      'Upcycling nanoscale fragments in industrial waste liquids for aqueous battery electrolytes',
+    authors: [
+      'Xiwen Chi',
+      'Yuqi Li',
+      'Qi Zheng',
+      'Pu Zhang',
+      'Haiyan Mao',
+      'Junyan Li',
+      'Ge Zhang',
+      'Jing Wang',
+      'Zhouyi Chen',
+      'Hance Su',
+      'Ajay Ravi',
+      'Angela Cai',
+      'Zaichun Liu',
+      'Yuxuan Chen',
+      'Guangxia Feng',
+      'Yecun Wu',
+      'Jinlei Li',
+      'Xun Guan',
+      'Xueli Zheng',
+      'Qiusu Miao',
+      'Chenwei Liu',
+      'Yi Cui',
+    ],
+    venue: 'Nature Chemical Engineering',
+    year: 2026,
+    detail: '3, 460–469',
+    href: 'https://doi.org/10.1038/s44286-026-00424-w',
+  },
+  {
+    id: 'suspension-electrolyte',
+    title:
+      'Suspension Electrolyte for Protecting Aqueous Zinc Batteries From Calendar Aging',
+    authors: [
+      'Jing Wang',
+      'Xun Guan',
+      'Hance Su',
+      'Junyan Li',
+      'Pu Zhang',
+      'Xiwen Chi',
+      'Yuqi Li',
+      'Yuxuan Chen',
+      'Zhouyi Chen',
+      'Sathya Narayanan Jagadeesan',
+      'Ajay Ravi',
+      'Haiyan Mao',
+      'Mun Sek Kim',
+      'Xueli Zheng',
+      'Yi Cui',
+    ],
+    venue: 'Advanced Energy Materials',
+    year: 2026,
+    detail: '16, e71183',
+    href: 'https://doi.org/10.1002/aenm.71183',
+  },
   {
     id: 'electrocatalytic-microdevices',
     title:

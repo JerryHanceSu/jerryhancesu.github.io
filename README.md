@@ -17,14 +17,15 @@ npm run build   # static export in out/
 
 ## Edit the site
 
-| What                                                           | Where                                                     |
-| -------------------------------------------------------------- | --------------------------------------------------------- |
-| Profile, links, About, publications, experience, education     | `src/data/profile.ts`                                     |
-| Page structure                                                 | `src/app/page.tsx`                                        |
-| Typography, layout, colors                                     | `src/app/globals.css`                                     |
-| Publication list, sections, theme switch                       | `src/components/`                                         |
-| Search and social metadata                                     | `src/app/layout.tsx`, `src/app/social-card.png/route.tsx` |
-| Site address (for a custom domain, set `NEXT_PUBLIC_SITE_URL`) | `src/lib/site-url.ts`                                     |
+| What                                                                 | Where                                                     |
+| -------------------------------------------------------------------- | --------------------------------------------------------- |
+| Profile, links, About, advisors, publications, experience, education | `src/data/profile.ts`                                     |
+| Animations beside first-author papers                                | `src/lib/paper-animations.ts`                             |
+| Page structure                                                       | `src/app/page.tsx`                                        |
+| Typography, layout, colors                                           | `src/app/globals.css`                                     |
+| Publication list, sections, theme switch                             | `src/components/`                                         |
+| Search and social metadata                                           | `src/app/layout.tsx`, `src/app/social-card.png/route.tsx` |
+| Site address (for a custom domain, set `NEXT_PUBLIC_SITE_URL`)       | `src/lib/site-url.ts`                                     |
 
 In the About paragraphs, `**double asterisks**` mark a phrase to emphasize. Every paper lists all of its authors in published order, and `authorName` ("Hance Su") is shown in bold.
 
@@ -34,4 +35,4 @@ In the About paragraphs, `**double asterisks**` mark a phrase to emphasize. Ever
 
 ## Credits
 
-The design started from [Jiangyue Zheng’s personal website](https://github.com/janryjiangyuezheng/personal-website), which is based on [Nim by Ibelick](https://github.com/ibelick/nim) with inspiration from [Motion-Primitives](https://motion-primitives.com/). This site keeps its serif headings and theme choices, with its own layout. Fonts are Newsreader and Geist, self-hosted from npm, so builds do not fetch Google Fonts.
+The design started from [Jiangyue Zheng’s personal website](https://github.com/janryjiangyuezheng/personal-website), which is based on [Nim by Ibelick](https://github.com/ibelick/nim) with inspiration from [Motion-Primitives](https://motion-primitives.com/). This site keeps its theme choices, with its own layout. Fonts are Geist Sans and Geist Mono, self-hosted from npm, so builds do not fetch Google Fonts.

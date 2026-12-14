@@ -7,8 +7,8 @@ export function GET() {
   return new ImageResponse(
     <div
       style={{
-        background: '#fcfcfa',
-        color: '#16171a',
+        background: '#fbfcfd',
+        color: '#0a0d12',
         width: '100%',
         height: '100%',
         display: 'flex',
@@ -21,25 +21,25 @@ export function GET() {
         style={{
           fontSize: 20,
           fontWeight: 700,
-          color: '#2b46c8',
+          color: '#2563eb',
           letterSpacing: 4,
           marginBottom: 30,
         }}
       >
         {profile.field.toUpperCase()}
       </div>
-      <div style={{ fontSize: 82, fontWeight: 700, letterSpacing: -4 }}>
+      <div style={{ fontSize: 82, fontWeight: 600, letterSpacing: -4 }}>
         {profile.name}
       </div>
       <div
         style={{
           height: 1,
           width: '100%',
-          background: '#e5e5df',
+          background: '#e7eaee',
           marginTop: 44,
         }}
       />
-      <div style={{ fontSize: 26, color: '#6b6c75', marginTop: 28 }}>
+      <div style={{ fontSize: 26, color: '#6a7280', marginTop: 28 }}>
         {`${profile.title} · ${profile.affiliation}`}
       </div>
     </div>,

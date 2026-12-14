@@ -1,5 +1,5 @@
 import { ArrowUpRight, Download, Mail } from 'lucide-react'
-import { PublicationList } from '@/components/publication-list'
+import { FeaturedPapers, PaperList } from '@/components/publication-list'
 import { Section } from '@/components/section'
 import { ThemeSwitch } from '@/components/theme-switch'
 import {
@@ -8,7 +8,15 @@ import {
   experience,
   firstAuthorPublications,
   profile,
+  type Person,
 } from '@/data/profile'
+
+const sections = [
+  { id: 'about', title: 'About' },
+  { id: 'publications', title: 'Publications' },
+  { id: 'experience', title: 'Experience' },
+  { id: 'education', title: 'Education' },
+]
 
 /** Renders **phrase** as emphasized text. */
 function emphasize(text: string) {
@@ -19,68 +27,134 @@ function emphasize(text: string) {
     )
 }
 
+function PersonLink({ person }: { person: Person }) {
+  return (
+    <a
+      className="person-link"
+      href={person.href}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {person.name}
+    </a>
+  )
+}
+
+/** "A, B and C", with each name linked. */
+function listOf(people: Person[]) {
+  return people.map((person, index) => (
+    <span key={person.name}>
+      {index > 0 && (index === people.length - 1 ? ' and ' : ', ')}
+      <PersonLink person={person} />
+    </span>
+  ))
+}
+
 export default function Home() {
   return (
     <>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <div className="site-shell" id="top">
-        <header className="hero enter">
-          <p className="eyebrow hero-field">{profile.field}</p>
-          <h1>{profile.name}</h1>
-          <p className="hero-meta">
-            <span className="hero-title">{profile.title}</span>
-            <span className="divider" aria-hidden="true">
-              /
-            </span>
-            <span>{profile.affiliation}</span>
-          </p>
-          <ul className="hero-links" aria-label="Contact and profiles">
-            <li>
-              <a href={`mailto:${profile.email}`}>
-                <Mail size={15} aria-hidden="true" />
-                {profile.email}
+      <header className="topbar">
+        <div className="topbar-inner">
+          <a className="brand" href="#top">
+            {profile.name}
+          </a>
+          <nav className="topnav" aria-label="Sections">
+            {sections.map(({ id, title }) => (
+              <a key={id} href={`#${id}`}>
+                {title}
               </a>
-            </li>
-            <li>
-              <a href={profile.scholar} target="_blank" rel="noreferrer">
-                Google Scholar
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
-            </li>
-            <li>
-              <a href={profile.cv} download>
-                CV
-                <Download size={14} aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
-        </header>
+            ))}
+          </nav>
+          <ThemeSwitch />
+        </div>
+      </header>
+
+      <div className="shell" id="top">
+        <section className="hero" aria-labelledby="name">
+          <div className="hero-text enter">
+            <p className="hero-field">
+              <span className="hero-field-mark" aria-hidden="true" />
+              <span className="hero-field-text">{profile.field}</span>
+            </p>
+            <h1 id="name">{profile.name}</h1>
+            <p className="hero-meta">
+              <span className="hero-title">{profile.title}</span>
+              <span>{profile.affiliation}</span>
+            </p>
+            <ul className="hero-links" aria-label="Contact and profiles">
+              <li>
+                <a className="pill pill-primary" href={profile.cv} download>
+                  CV
+                  <Download size={14} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a className="pill" href={`mailto:${profile.email}`}>
+                  <Mail size={14} aria-hidden="true" />
+                  {profile.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  className="pill"
+                  href={profile.scholar}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Google Scholar
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  className="pill"
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  LinkedIn
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <a
+                  className="pill"
+                  href={profile.x}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  X
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
 
         <main className="enter" id="main">
-          <Section id="about" title="About">
+          <Section id="about" index="01" title="About">
             <div className="about-copy">
               {profile.about.map((paragraph) => (
                 <p key={paragraph}>{emphasize(paragraph)}</p>
               ))}
+              <p className="advisors">
+                I’m advised by <PersonLink person={profile.advisor} />, and have
+                been fortunate to receive advice from {listOf(profile.mentors)}.
+              </p>
             </div>
           </Section>
 
-          <Section id="publications" title="Publications">
+          <Section id="publications" index="02" title="Publications">
             <p className="subsection-label">First author</p>
-            <PublicationList publications={firstAuthorPublications} />
-            <p className="subsection-label contributing">Contributing author</p>
-            <PublicationList publications={contributingPublications} compact />
+            <FeaturedPapers publications={firstAuthorPublications} />
+            <p className="subsection-label">Contributing author</p>
+            <PaperList publications={contributingPublications} />
           </Section>
 
-          <Section id="experience" title="Experience">
+          <Section id="experience" index="03" title="Experience">
             <ul className="rows">
               {experience.map((entry) => (
                 <li className="row" key={entry.organization}>
@@ -94,7 +168,7 @@ export default function Home() {
             </ul>
           </Section>
 
-          <Section id="education" title="Education">
+          <Section id="education" index="04" title="Education">
             <ul className="rows">
               {education.map((entry) => (
                 <li key={entry.institution}>
@@ -115,9 +189,8 @@ export default function Home() {
 
         <footer className="site-footer">
           <p>
-            © {new Date().getFullYear()} {profile.shortName}
+            © {new Date().getFullYear()} {profile.name}
           </p>
-          <ThemeSwitch />
         </footer>
       </div>
     </>

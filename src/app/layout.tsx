@@ -1,29 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import localFont from 'next/font/local'
+import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import { ThemeProvider } from '@/components/theme-provider'
 import { profile } from '@/data/profile'
 import { getSiteUrl } from '@/lib/site-url'
 import './globals.css'
-
-/** Self-hosted from npm, so builds never fetch fonts over the network. */
-const newsreader = localFont({
-  src: [
-    {
-      path: '../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2',
-      weight: '200 800',
-      style: 'normal',
-    },
-    {
-      path: '../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2',
-      weight: '200 800',
-      style: 'italic',
-    },
-  ],
-  variable: '--font-newsreader',
-  display: 'swap',
-  fallback: ['Georgia', 'Times New Roman', 'serif'],
-})
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
@@ -61,8 +42,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fcfcfa' },
-    { media: '(prefers-color-scheme: dark)', color: '#101012' },
+    { media: '(prefers-color-scheme: light)', color: '#fbfcfd' },
+    { media: '(prefers-color-scheme: dark)', color: '#08090b' },
   ],
 }
 
@@ -72,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${newsreader.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
       <body>
