@@ -141,8 +141,8 @@ export default function Home() {
                 <p key={paragraph}>{emphasize(paragraph)}</p>
               ))}
               <p className="advisors">
-                I’m advised by <PersonLink person={profile.advisor} />, and have
-                been fortunate to receive advice from {listOf(profile.mentors)}.
+                I’m advised by {listOf(profile.advisors)}. I’ve also been
+                fortunate to receive advice from {listOf(profile.mentors)}.
               </p>
             </div>
           </Section>

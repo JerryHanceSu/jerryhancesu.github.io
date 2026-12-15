@@ -22,12 +22,14 @@ export const profile = {
     'I mainly design battery electrolytes across the full stack, from experiments and simulation to data-driven models. My work spans lithium-metal, lithium–sulfur and aqueous zinc batteries, and now sodium and redox-active systems.',
     'I’m also interested in improving foundation models for scientific research, toward AI that makes discoveries across materials chemistry. I think two things will get us there: **accurate, scalable ab initio methods** and **experimental data at scale, rigorously evaluated**.',
   ],
-  advisor: { name: 'Yi Cui', href: 'https://cui.stanford.edu/' },
+  advisors: [
+    { name: 'Yi Cui', href: 'https://cui.stanford.edu/' },
+    { name: 'Xueli Zheng', href: 'https://profiles.stanford.edu/165287' },
+  ],
   /** Named as having also given advice, in alphabetical order of last name. */
   mentors: [
     { name: 'Zhenan Bao', href: 'https://baogroup.stanford.edu/' },
     { name: 'Jian Qin', href: 'https://web.stanford.edu/~jianq/' },
-    { name: 'Xueli Zheng', href: 'https://profiles.stanford.edu/165287' },
   ],
 }
 
